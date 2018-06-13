@@ -1,160 +1,98 @@
-<a name="Application"></a>
+# sactive-web
 
-## Application ⇐ <code>Koa</code>
-Create a new `Application`.
-Inherits from Koa.
+A dependency injection web framework for Node.js.
 
-**Kind**: global class  
-**Extends**: <code>Koa</code>  
-**Access**: public  
-**See**: [https://koajs.com/](https://koajs.com/)  
+[![Build status][travis-image]][travis-url]
+[![Coverage][cov-image]][cov-url]
+[![NPM version][npm-image]][npm-url]
+[![License][license-image]][license-url]
 
-* [Application](#Application) ⇐ <code>Koa</code>
-    * [.route(routerDefine)](#Application+route)
-    * [.load(path)](#Application+load)
-    * [.loadFile(filepath, filename)](#Application+loadFile)
-    * [.init()](#Application+init)
-    * [.bindClass(name, instance)](#Application+bindClass) ⇒ <code>InstanceWrapper</code>
-    * [.bindFunction(name, instance)](#Application+bindFunction) ⇒ <code>InstanceWrapper</code>
-    * [.bindInstance(name, instance)](#Application+bindInstance) ⇒ <code>InstanceWrapper</code>
-    * [.getInstance(name)](#Application+getInstance) ⇒ <code>\*</code>
-    * [.getInstances(names)](#Application+getInstances) ⇒ <code>Array.&lt;\*&gt;</code>
-    * [.deleteInstance(name)](#Application+deleteInstance)
-    * [.deleteInstances(names)](#Application+deleteInstances)
+[![NPM](https://nodei.co/npm/sactive-web.png?downloads=true)](https://nodei.co/npm/sactive-web/)
 
-<a name="Application+route"></a>
+## Installation
+```bash
+npm install sactive-web
+```
 
-### application.route(routerDefine)
-Register a router.
+## Features
 
-**Kind**: instance method of [<code>Application</code>](#Application)  
-**Access**: public  
+- Dependency injection
+- Routing
+- Support async Function, common function
+- Base on [Koa](https://github.com/koajs/koa)
 
-| Param | Type | Description |
-| --- | --- | --- |
-| routerDefine | <code>Object</code> | define a router. |
+> async Function require node 7.6+.
 
-<a name="Application+load"></a>
+## Getting started
 
-### application.load(path)
-Loads every route files in the given path.
+```javascript
+const SactiveWeb = require('sactive-web');
 
-**Kind**: instance method of [<code>Application</code>](#Application)  
-**Access**: public  
+let demo = {
+  name: 'hello',
+  method: 'get',
+  path: '/demo/hello',
+  handler: function(ctx, next) {
+    ctx.body = 'Hello SActive !!!';
+  }
+};
 
-| Param | Type | Description |
-| --- | --- | --- |
-| path | <code>String</code> | A String path on the filesystem. |
+let app = new SactiveWeb();
+app.route(demo);
 
-<a name="Application+loadFile"></a>
+app.init();
+app.listen(8080);
+```
 
-### application.loadFile(filepath, filename)
-Loads route file in path.
+## Documentation
+- Guide, todo
+- [API](https://github.com/sactive/sactive-web/wiki/API)
 
-**Kind**: instance method of [<code>Application</code>](#Application)  
-**Access**: public  
+## Babel setup
+If you're not using node `v7.6+`, you can use `babel`:
 
-| Param | Type | Description |
-| --- | --- | --- |
-| filepath | <code>String</code> | A String path on the filesystem. |
-| filename | <code>String</code> | A String filename in path on the filesystem. |
+```javascript
+//entry file
+require('babel-register');
+const app = require('./app');
+```
 
-<a name="Application+init"></a>
+Add the following to `.babelrc`:
+```javascript
+{
+  "presets": [
+    ["env", {
+      "targets": {
+        "node": true
+      }
+    }]
+  ]
+}
+```
 
-### application.init()
-Initialize application routes.
 
-**Kind**: instance method of [<code>Application</code>](#Application)  
-**Access**: public  
-<a name="Application+bindClass"></a>
+## Examples
+```bash
+git clone git@github.com:sactive/sactive-web.git
+cd ./sactive-web
+npm install
+cd ./example
+```
 
-### application.bindClass(name, instance) ⇒ <code>InstanceWrapper</code>
-Bind Class.
+## Tests
+Install the dependencies, then run `npm test`:
+``` bash
+npm install
+npm test
 
-**Kind**: instance method of [<code>Application</code>](#Application)  
-**Returns**: <code>InstanceWrapper</code> - - InstanceWrapper instance.  
-**Access**: public  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| name | <code>String</code> | The name of the injected class. |
-| instance | <code>Object</code> | Injected class. |
-
-<a name="Application+bindFunction"></a>
-
-### application.bindFunction(name, instance) ⇒ <code>InstanceWrapper</code>
-Bind Function.
-
-**Kind**: instance method of [<code>Application</code>](#Application)  
-**Returns**: <code>InstanceWrapper</code> - - InstanceWrapper instance.  
-**Access**: public  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| name | <code>String</code> | The name of the injected function. |
-| instance | <code>function</code> | Injected function. |
-
-<a name="Application+bindInstance"></a>
-
-### application.bindInstance(name, instance) ⇒ <code>InstanceWrapper</code>
-Bind Instance.
-
-**Kind**: instance method of [<code>Application</code>](#Application)  
-**Returns**: <code>InstanceWrapper</code> - - InstanceWrapper instance.  
-**Access**: public  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| name | <code>String</code> | The name of the injected function. |
-| instance | <code>\*</code> | Injected instance. |
-
-<a name="Application+getInstance"></a>
-
-### application.getInstance(name) ⇒ <code>\*</code>
-Get Instance.
-
-**Kind**: instance method of [<code>Application</code>](#Application)  
-**Returns**: <code>\*</code> - - instance.  
-**Access**: public  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| name | <code>String</code> | The name of the injected instance. |
-
-<a name="Application+getInstances"></a>
-
-### application.getInstances(names) ⇒ <code>Array.&lt;\*&gt;</code>
-Get Instance.
-
-**Kind**: instance method of [<code>Application</code>](#Application)  
-**Returns**: <code>Array.&lt;\*&gt;</code> - - instances.  
-**Access**: public  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| names | <code>String</code> | The names of the injected instances. |
-
-<a name="Application+deleteInstance"></a>
-
-### application.deleteInstance(name)
-Delete Instance.
-
-**Kind**: instance method of [<code>Application</code>](#Application)  
-**Access**: public  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| name | <code>String</code> | The name of the injected instance. |
-
-<a name="Application+deleteInstances"></a>
-
-### application.deleteInstances(names)
-Delete Instances.
-
-**Kind**: instance method of [<code>Application</code>](#Application)  
-**Access**: public  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| names | <code>String</code> | The names of the injected instances. |
-
+#coverage
+npm run test:coverage
+```
+[npm-image]: https://img.shields.io/npm/v/sactive-web.svg
+[npm-url]: https://www.npmjs.com/package/sactive-web
+[travis-image]: https://travis-ci.org/sactive/sactive-web.svg?branch=master
+[travis-url]: https://www.travis-ci.org/sactive/sactive-web
+[cov-image]: https://codecov.io/gh/sactive/sactive-web/branch/master/graph/badge.svg
+[cov-url]: https://codecov.io/gh/sactive/sactive-web
+[license-image]: http://img.shields.io/npm/l/sactive-web.svg
+[license-url]: ./LICENSE
