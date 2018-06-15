@@ -51,10 +51,12 @@ app.listen(8080);
 
 ## Documentation
 - [Getting started 中文文档](https://github.com/sactive/sactive-web/wiki/Getting-started)
-- [Application 中文文档](https://github.com/sactive/sactive-web/wiki/Application)
-- [Route 中文文档](https://github.com/sactive/sactive-web/wiki/Route)
-- [Response 中文文档](https://github.com/sactive/sactive-web/wiki/Response)
+- [Application doc 中文文档](https://github.com/sactive/sactive-web/wiki/Application)
+- [Route doc 中文文档](https://github.com/sactive/sactive-web/wiki/Route)
+- [Response doc 中文文档](https://github.com/sactive/sactive-web/wiki/Response)
 - [API](https://github.com/sactive/sactive-web/wiki/API)
+
+> My English is poor, so my documents are all Chinese.
 
 ## Babel setup
 If you're not using node `v7.6+`, you can use `babel`:
@@ -96,6 +98,10 @@ npm test
 #coverage
 npm run test:cov
 ```
+
+## TODO
+- Engilsh Documentation
+
 [npm-image]: https://img.shields.io/npm/v/sactive-web.svg
 [npm-url]: https://www.npmjs.com/package/sactive-web
 [travis-image]: https://travis-ci.org/sactive/sactive-web.svg?branch=master
