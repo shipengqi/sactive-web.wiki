@@ -16,14 +16,19 @@ npm install sactive-web
 
 ## Features
 
-- Dependency injection
-- Routing
-- Support async Function, common function
-- Base on [Koa](https://github.com/koajs/koa)
+- Dependency injection.
+- Routing, base on [koa-router](https://github.com/alexmingoia/koa-router).
+- Support async Function, common function.
+- Parameter validate and normalize.
+- Query validate and normalize.
+- FormData validate and normalize.
+- Response transform.
+- Support pug template engine, base on [koa-views](https://github.com/queckezz/koa-views).
+- Base on [Koa](https://github.com/koajs/koa).
 
 > async Function require node 7.6+.
 
-## Getting started
+## Example
 
 ```javascript
 const SactiveWeb = require('sactive-web');
@@ -45,7 +50,10 @@ app.listen(8080);
 ```
 
 ## Documentation
-- Guide, todo
+- [Getting started 中文文档](https://github.com/sactive/sactive-web/wiki/Getting-started)
+- [Application 中文文档](https://github.com/sactive/sactive-web/wiki/Application)
+- [Route 中文文档](https://github.com/sactive/sactive-web/wiki/Route)
+- [Response 中文文档](https://github.com/sactive/sactive-web/wiki/Response)
 - [API](https://github.com/sactive/sactive-web/wiki/API)
 
 ## Babel setup
@@ -86,7 +94,7 @@ npm install
 npm test
 
 #coverage
-npm run test:coverage
+npm run test:cov
 ```
 [npm-image]: https://img.shields.io/npm/v/sactive-web.svg
 [npm-url]: https://www.npmjs.com/package/sactive-web
