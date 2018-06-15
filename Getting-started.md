@@ -35,9 +35,9 @@ app.route({
   method: 'get',
   path: '/demo/dependency',
   handler: async function(ctx, next) {
-    return ctx.body = `Hello, ${this.$$test1.name}!!!`;
+    return ctx.body = `Hello, ${this.$$student.name}!!!`;
   },
-  dependencies: ['$$test1']
+  dependencies: ['$$student']
 });
 
 app.init();
@@ -45,8 +45,8 @@ app.listen();
 ```
 
 上面的代码，绑定了`student`实例，然后在定义路由时，加上了`dependencies`，这是一个数组，里面填入要注入的实例的名字。
-**注意，实例绑定后会自动添加前缀`$$`，使用时要加上`$$`例如上面的`dependencies: ['$$test1']`。**
-在`handler`中通过`this.$$test1`来使用注入的依赖，如上面的例子，将路由与业务解耦合。
+**注意，实例绑定后会自动添加前缀`$$`，使用时要加上`$$`例如上面的`dependencies: ['$$student']`。**
+在`handler`中通过`this.$$student`来使用注入的依赖，如上面的例子，将路由与业务解耦合。
 
 注入的实例，可以是`class`，`string`等多种类型，具体参考[Application章节](https://github.com/sactive/sactive-web/wiki/Application)。
 
@@ -107,7 +107,7 @@ class3.$$async.then(function(res) {
 参数校验使用一样简单。
 
 #### parameter
-校验请求`url`中的参数。
+处理请求`url`中的参数。
 
 ```javascript
 const app = new SactiveWeb();
@@ -146,13 +146,13 @@ app.init();
 > `handler`方法要返回一个`true`或者`false`。
 
 #### query
-校验请求中的`query`:
+处理请求中的`query`:
 
 - queryNormalizations：使用方法和`paramNormalizations`一样。
 - queryValidations：使用方法和`paramValidations`一样。
 
 #### data
-校验`post`请求中的`formdata`:
+处理`post`请求中的`formdata`:
 
 - dataNormalizations：使用方法和`paramNormalizations`一样。
 - dataValidations：使用方法和`paramValidations`一样。
@@ -243,4 +243,4 @@ app.init();
 app.listen(8080);
 ```
 
-> 开启默认`responseTransform`时，请求的`headers`中的`Accept`必须设置为'application/x-download'。
+> 开启默认`responseTransform`时，请求下载文件，请求的`headers`中的`Accept`必须设置为'application/x-download'。
