@@ -24,8 +24,8 @@ let example1 = {
       }
     }
   },
-  queryNormalizations: {},
-  queryValidations: {},
+  paramNormalizations: {},
+  paramValidations: {},
   dataNormalizations: {},
   dataValidations: {},
   dependencies: ['$$student'],
