@@ -11,8 +11,8 @@
     <img alt="Build Status" src="https://img.shields.io/travis/shipengqi/sactive-web/master.svg?style=flat-square">
   </a>
   <a href="https://codecov.io/gh/shipengqi/sactive-web">
-    <img alt="Codecov" src="https://codecov.io/gh/shipengqi/sactive-web/branch/master/graph/badge.svg?style=flat-square">
-  </a>  
+    <img alt="Build Status" src="https://img.shields.io/codecov/c/github/shipengqi/sactive-web.svg?style=flat-square">
+  </a>
   <a href="https://www.npmjs.com/package/sactive-web">
     <img alt="NPM version" src="https://img.shields.io/npm/v/sactive-web.svg?style=flat-square">
   </a>
@@ -23,7 +23,6 @@
     <img alt="License" src="http://img.shields.io/npm/l/sactive-web.svg?style=flat-square">
   </a>
 </p>
-
 ## Installation
 ```bash
 npm install sactive-web
