@@ -62,59 +62,6 @@ let demo = {
 let app = new SactiveWeb();
 app.route(demo);
 
-app.init();
-app.listen(8080);
+app.run(8080);
 ```
 
-## Documentation
-- [Getting started 中文文档](https://github.com/shipengqi/sactive-web/wiki/Getting-started)
-- [Application doc 中文文档](https://github.com/shipengqi/sactive-web/wiki/Application)
-- [Route doc 中文文档](https://github.com/shipengqi/sactive-web/wiki/Route)
-- [Response doc 中文文档](https://github.com/shipengqi/sactive-web/wiki/Response)
-- [API](https://github.com/shipengqi/sactive-web/wiki/API)
-
-> My English is poor, so my documents are all Chinese.
-
-## Babel setup
-If you're not using node `v7.6+`, you can use `babel`:
-
-```javascript
-//entry file
-require('babel-register');
-const app = require('./app');
-```
-
-Add the following to `.babelrc`:
-```javascript
-{
-  "presets": [
-    ["env", {
-      "targets": {
-        "node": true
-      }
-    }]
-  ]
-}
-```
-
-
-## Examples
-```bash
-git clone git@github.com:shipengqi/sactive-web.git
-cd ./sactive-web
-npm install
-cd ./example
-```
-
-## Tests
-Install the dependencies, then run `npm test`:
-``` bash
-npm install
-npm test
-
-#coverage
-npm run test:cov
-```
-
-## TODO
-- Engilsh Documentation
