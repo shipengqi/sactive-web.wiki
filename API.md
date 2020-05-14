@@ -2,7 +2,7 @@
 
 ## Application
 Expose `Application` class.
-Inherits from `Koa`.
+Inherits from [`Koa`](https://koajs.com/).
 
 **Kind**: global class  
 
