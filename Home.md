@@ -72,7 +72,7 @@ app.listen(8080);
 
 ## API Reference
 
-[API Reference](https://www.shipengqi.top/sactive-web) .
+[API Reference](./API) .
 
 ## Babel setup
 If you're not using node `v7.6+`, you can use `babel`:
