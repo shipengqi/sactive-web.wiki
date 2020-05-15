@@ -13,6 +13,7 @@ Inherits from [`Koa`](https://koajs.com/).
     * [.Listen()](#Application+Listen)
     * [.listen()](#Application+listen)
     * [.listenTLS()](#Application+listenTLS)
+    * [.group([prefix])](#Application+group) ⇒ [<code>RouterGroup</code>](#new_RouterGroup_new)
     * [.parse([any])](#Application+parse) ⇒ <code>[ &#x27;Array&#x27; ].&lt;String&gt;</code>
     * [.bindClass([name], [instance], [singleton])](#Application+bindClass)
     * [.bindFunction(name, instance, [singleton])](#Application+bindFunction)
@@ -53,7 +54,7 @@ Alias for:
 <a name="Application+use"></a>
 
 ### application.use()
-Overwrite Koa app.use()
+Register application level middleware.
 
 **Kind**: instance method of [<code>Application</code>](#Application)  
 **Access**: public  
@@ -80,6 +81,18 @@ Shorthand for:
 
 **Kind**: instance method of [<code>Application</code>](#Application)  
 **Access**: public  
+<a name="Application+group"></a>
+
+### application.group([prefix]) ⇒ [<code>RouterGroup</code>](#new_RouterGroup_new)
+Group router.
+
+**Kind**: instance method of [<code>Application</code>](#Application)  
+**Access**: public  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| [prefix] | <code>String</code> | prefix router paths |
+
 <a name="Application+parse"></a>
 
 ### application.parse([any]) ⇒ <code>[ &#x27;Array&#x27; ].&lt;String&gt;</code>
