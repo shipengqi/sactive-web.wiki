@@ -8,21 +8,21 @@ Inherits from [`Koa`](https://koajs.com/).
 
 * [Application](#Application)
     * [new Application([options])](#new_Application_new)
-    * [.Use([fn])](#Application+Use)
-    * [.use([fn])](#Application+use)
+    * [.Use(fn)](#Application+Use)
+    * [.use(fn)](#Application+use)
     * [.Listen()](#Application+Listen)
     * [.listen([...args])](#Application+listen)
     * [.listenTLS([options], [...args])](#Application+listenTLS)
-    * [.group([prefix])](#Application+group) ⇒ [<code>RouterGroup</code>](#new_RouterGroup_new)
-    * [.parse([any])](#Application+parse) ⇒ <code>[ &#x27;Array&#x27; ].&lt;String&gt;</code>
-    * [.bindClass([name], [instance], [singleton])](#Application+bindClass)
-    * [.bindFunction(name, instance, [singleton])](#Application+bindFunction)
-    * [.bindAny([name], [instance], [singleton])](#Application+bindAny)
-    * [.getInstance([name])](#Application+getInstance) ⇒ <code>\*</code>
+    * [.group(prefix)](#Application+group) ⇒ [<code>RouterGroup</code>](#new_RouterGroup_new)
+    * [.parse(any)](#Application+parse) ⇒ <code>[ &#x27;Array&#x27; ].&lt;String&gt;</code>
+    * [.bindClass([name], instance)](#Application+bindClass)
+    * [.bindFunction(name, instance)](#Application+bindFunction)
+    * [.bindAny([name], instance)](#Application+bindAny)
+    * [.getInstance(name)](#Application+getInstance) ⇒ <code>\*</code>
     * [.getInstances([names])](#Application+getInstances) ⇒ <code>Array</code>
     * [.getInstancesMap([names])](#Application+getInstancesMap) ⇒ <code>Object</code>
     * [.deleteInstance(name)](#Application+deleteInstance)
-    * [.deleteInstances(names)](#Application+deleteInstances)
+    * [.deleteInstances([names])](#Application+deleteInstances)
     * [.reset()](#Application+reset)
 
 <a name="new_Application_new"></a>
@@ -45,7 +45,7 @@ Inherits from [`Koa`](https://koajs.com/).
 
 <a name="Application+Use"></a>
 
-### application.Use([fn])
+### application.Use(fn)
 Alias for:
   Koa app.use()
 
@@ -54,11 +54,11 @@ Alias for:
 
 | Param | Type | Description |
 | --- | --- | --- |
-| [fn] | <code>function</code> | middleware |
+| fn | <code>function</code> | middleware |
 
 <a name="Application+use"></a>
 
-### application.use([fn])
+### application.use(fn)
 Register application level middleware.
 
 **Kind**: instance method of [<code>Application</code>](#Application)  
@@ -66,7 +66,7 @@ Register application level middleware.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| [fn] | <code>function</code> | middleware |
+| fn | <code>function</code> | middleware |
 
 <a name="Application+Listen"></a>
 
@@ -104,7 +104,7 @@ Shorthand for:
 
 <a name="Application+group"></a>
 
-### application.group([prefix]) ⇒ [<code>RouterGroup</code>](#new_RouterGroup_new)
+### application.group(prefix) ⇒ [<code>RouterGroup</code>](#new_RouterGroup_new)
 Group router.
 
 **Kind**: instance method of [<code>Application</code>](#Application)  
@@ -112,11 +112,11 @@ Group router.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| [prefix] | <code>String</code> | prefix router paths |
+| prefix | <code>String</code> | prefix router paths |
 
 <a name="Application+parse"></a>
 
-### application.parse([any]) ⇒ <code>[ &#x27;Array&#x27; ].&lt;String&gt;</code>
+### application.parse(any) ⇒ <code>[ &#x27;Array&#x27; ].&lt;String&gt;</code>
 Parse function|class parameters.
 
 **Kind**: instance method of [<code>Application</code>](#Application)  
@@ -124,11 +124,11 @@ Parse function|class parameters.
 
 | Param | Type |
 | --- | --- |
-| [any] | <code>Class</code> \| <code>function</code> | 
+| any | <code>Class</code> \| <code>function</code> | 
 
 <a name="Application+bindClass"></a>
 
-### application.bindClass([name], [instance], [singleton])
+### application.bindClass([name], instance)
 Bind Class.
 
 **Kind**: instance method of [<code>Application</code>](#Application)  
@@ -137,12 +137,12 @@ Bind Class.
 | Param | Type | Description |
 | --- | --- | --- |
 | [name] | <code>String</code> | The name of the injected class. |
-| [instance] | <code>Class</code> | Injected class. |
-| [singleton] | <code>Boolean</code> |  |
+| instance | <code>Class</code> | Injected class. |
+| singleton. | <code>Boolean</code> |  |
 
 <a name="Application+bindFunction"></a>
 
-### application.bindFunction(name, instance, [singleton])
+### application.bindFunction(name, instance)
 Bind function.
 
 **Kind**: instance method of [<code>Application</code>](#Application)  
@@ -152,11 +152,11 @@ Bind function.
 | --- | --- | --- |
 | name | <code>String</code> | The name of the injected function. |
 | instance | <code>function</code> | Injected function. |
-| [singleton] | <code>Boolean</code> |  |
+| singleton. | <code>Boolean</code> |  |
 
 <a name="Application+bindAny"></a>
 
-### application.bindAny([name], [instance], [singleton])
+### application.bindAny([name], instance)
 Bind Any.
 
 **Kind**: instance method of [<code>Application</code>](#Application)  
@@ -165,12 +165,12 @@ Bind Any.
 | Param | Type | Description |
 | --- | --- | --- |
 | [name] | <code>String</code> | The name of the injected function. |
-| [instance] | <code>\*</code> | Injected instance. |
-| [singleton] | <code>Boolean</code> |  |
+| instance | <code>\*</code> | Injected instance. |
+| singleton. | <code>Boolean</code> |  |
 
 <a name="Application+getInstance"></a>
 
-### application.getInstance([name]) ⇒ <code>\*</code>
+### application.getInstance(name) ⇒ <code>\*</code>
 Get Instance.
 
 **Kind**: instance method of [<code>Application</code>](#Application)  
@@ -179,7 +179,7 @@ Get Instance.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| [name] | <code>String</code> | The name of the injected instance. |
+| name | <code>String</code> | The name of the injected instance. |
 
 <a name="Application+getInstances"></a>
 
@@ -221,7 +221,7 @@ Delete Instance.
 
 <a name="Application+deleteInstances"></a>
 
-### application.deleteInstances(names)
+### application.deleteInstances([names])
 Delete Instances.
 
 **Kind**: instance method of [<code>Application</code>](#Application)  
@@ -229,7 +229,7 @@ Delete Instances.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| names | <code>[ &#x27;Array&#x27; ].&lt;String&gt;</code> | The names of the injected instances. |
+| [names] | <code>[ &#x27;Array&#x27; ].&lt;String&gt;</code> | The names of the injected instances. |
 
 <a name="Application+reset"></a>
 
