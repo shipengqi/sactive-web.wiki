@@ -11,18 +11,18 @@ Inherits from [`Koa`](https://koajs.com/).
     * [.Use(fn)](#Application+Use)
     * [.use(fn)](#Application+use)
     * [.Listen()](#Application+Listen)
-    * [.listen([...args])](#Application+listen)
-    * [.listenTLS([options], [...args])](#Application+listenTLS)
+    * [.listen(...args)](#Application+listen)
+    * [.listenTLS(options, ...args)](#Application+listenTLS)
     * [.group(prefix)](#Application+group) ⇒ [<code>RouterGroup</code>](#new_RouterGroup_new)
     * [.parse(any)](#Application+parse) ⇒ <code>[ &#x27;Array&#x27; ].&lt;String&gt;</code>
-    * [.bindClass([name], instance)](#Application+bindClass)
+    * [.bindClass(name, instance)](#Application+bindClass)
     * [.bindFunction(name, instance)](#Application+bindFunction)
-    * [.bindAny([name], instance)](#Application+bindAny)
+    * [.bindAny(name, instance)](#Application+bindAny)
     * [.getInstance(name)](#Application+getInstance) ⇒ <code>\*</code>
-    * [.getInstances([names])](#Application+getInstances) ⇒ <code>Array</code>
-    * [.getInstancesMap([names])](#Application+getInstancesMap) ⇒ <code>Object</code>
+    * [.getInstances(names)](#Application+getInstances) ⇒ <code>Array</code>
+    * [.getInstancesMap(names)](#Application+getInstancesMap) ⇒ <code>Object</code>
     * [.deleteInstance(name)](#Application+deleteInstance)
-    * [.deleteInstances([names])](#Application+deleteInstances)
+    * [.deleteInstances(names)](#Application+deleteInstances)
     * [.reset()](#Application+reset)
 
 <a name="new_Application_new"></a>
@@ -78,7 +78,7 @@ Alias for:
 **Access**: public  
 <a name="Application+listen"></a>
 
-### application.listen([...args])
+### application.listen(...args)
 Overwrite Koa app.listen()
 
 **Kind**: instance method of [<code>Application</code>](#Application)  
@@ -86,11 +86,11 @@ Overwrite Koa app.listen()
 
 | Param | Type | Description |
 | --- | --- | --- |
-| [...args] | <code>Mixed</code> | ... |
+| ...args | <code>Mixed</code> | ... |
 
 <a name="Application+listenTLS"></a>
 
-### application.listenTLS([options], [...args])
+### application.listenTLS(options, ...args)
 Shorthand for:
   https.createServer(options, app.callback()).listen(...)
 
@@ -99,8 +99,8 @@ Shorthand for:
 
 | Param | Type | Description |
 | --- | --- | --- |
-| [options] | <code>Object</code> |  |
-| [...args] | <code>Mixed</code> | ... |
+| options | <code>Object</code> |  |
+| ...args | <code>Mixed</code> | ... |
 
 <a name="Application+group"></a>
 
@@ -128,7 +128,7 @@ Parse function|class parameters.
 
 <a name="Application+bindClass"></a>
 
-### application.bindClass([name], instance)
+### application.bindClass(name, instance)
 Bind Class.
 
 **Kind**: instance method of [<code>Application</code>](#Application)  
@@ -136,7 +136,7 @@ Bind Class.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| [name] | <code>String</code> | The name of the injected class. |
+| name | <code>String</code> | The name of the injected class. |
 | instance | <code>Class</code> | Injected class. |
 | singleton. | <code>Boolean</code> |  |
 
@@ -156,7 +156,7 @@ Bind function.
 
 <a name="Application+bindAny"></a>
 
-### application.bindAny([name], instance)
+### application.bindAny(name, instance)
 Bind Any.
 
 **Kind**: instance method of [<code>Application</code>](#Application)  
@@ -164,7 +164,7 @@ Bind Any.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| [name] | <code>String</code> | The name of the injected function. |
+| name | <code>String</code> | The name of the injected function. |
 | instance | <code>\*</code> | Injected instance. |
 | singleton. | <code>Boolean</code> |  |
 
@@ -183,7 +183,7 @@ Get Instance.
 
 <a name="Application+getInstances"></a>
 
-### application.getInstances([names]) ⇒ <code>Array</code>
+### application.getInstances(names) ⇒ <code>Array</code>
 Get Instances.
 
 **Kind**: instance method of [<code>Application</code>](#Application)  
@@ -192,11 +192,11 @@ Get Instances.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| [names] | <code>[ &#x27;Array&#x27; ].&lt;String&gt;</code> | The names of the injected instances. |
+| names | <code>[ &#x27;Array&#x27; ].&lt;String&gt;</code> | The names of the injected instances. |
 
 <a name="Application+getInstancesMap"></a>
 
-### application.getInstancesMap([names]) ⇒ <code>Object</code>
+### application.getInstancesMap(names) ⇒ <code>Object</code>
 Get Instances map.
 
 **Kind**: instance method of [<code>Application</code>](#Application)  
@@ -205,7 +205,7 @@ Get Instances map.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| [names] | <code>[ &#x27;Array&#x27; ].&lt;String&gt;</code> | The names of the injected instances. |
+| names | <code>[ &#x27;Array&#x27; ].&lt;String&gt;</code> | The names of the injected instances. |
 
 <a name="Application+deleteInstance"></a>
 
@@ -221,7 +221,7 @@ Delete Instance.
 
 <a name="Application+deleteInstances"></a>
 
-### application.deleteInstances([names])
+### application.deleteInstances(names)
 Delete Instances.
 
 **Kind**: instance method of [<code>Application</code>](#Application)  
@@ -229,7 +229,7 @@ Delete Instances.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| [names] | <code>[ &#x27;Array&#x27; ].&lt;String&gt;</code> | The names of the injected instances. |
+| names | <code>[ &#x27;Array&#x27; ].&lt;String&gt;</code> | The names of the injected instances. |
 
 <a name="Application+reset"></a>
 
