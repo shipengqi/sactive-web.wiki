@@ -8,11 +8,11 @@ Inherits from [`Koa`](https://koajs.com/).
 
 * [Application](#Application)
     * [new Application([options])](#new_Application_new)
-    * [.Use()](#Application+Use)
-    * [.use()](#Application+use)
+    * [.Use([fn])](#Application+Use)
+    * [.use([fn])](#Application+use)
     * [.Listen()](#Application+Listen)
-    * [.listen()](#Application+listen)
-    * [.listenTLS()](#Application+listenTLS)
+    * [.listen([...args])](#Application+listen)
+    * [.listenTLS([options], [...args])](#Application+listenTLS)
     * [.group([prefix])](#Application+group) ⇒ [<code>RouterGroup</code>](#new_RouterGroup_new)
     * [.parse([any])](#Application+parse) ⇒ <code>[ &#x27;Array&#x27; ].&lt;String&gt;</code>
     * [.bindClass([name], [instance], [singleton])](#Application+bindClass)
@@ -45,19 +45,29 @@ Inherits from [`Koa`](https://koajs.com/).
 
 <a name="Application+Use"></a>
 
-### application.Use()
+### application.Use([fn])
 Alias for:
   Koa app.use()
 
 **Kind**: instance method of [<code>Application</code>](#Application)  
 **Access**: public  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| [fn] | <code>function</code> | middleware |
+
 <a name="Application+use"></a>
 
-### application.use()
+### application.use([fn])
 Register application level middleware.
 
 **Kind**: instance method of [<code>Application</code>](#Application)  
 **Access**: public  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| [fn] | <code>function</code> | middleware |
+
 <a name="Application+Listen"></a>
 
 ### application.Listen()
@@ -68,19 +78,30 @@ Alias for:
 **Access**: public  
 <a name="Application+listen"></a>
 
-### application.listen()
+### application.listen([...args])
 Overwrite Koa app.listen()
 
 **Kind**: instance method of [<code>Application</code>](#Application)  
 **Access**: public  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| [...args] | <code>Mixed</code> | ... |
+
 <a name="Application+listenTLS"></a>
 
-### application.listenTLS()
+### application.listenTLS([options], [...args])
 Shorthand for:
   https.createServer(options, app.callback()).listen(...)
 
 **Kind**: instance method of [<code>Application</code>](#Application)  
 **Access**: public  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| [options] | <code>Object</code> |  |
+| [...args] | <code>Mixed</code> | ... |
+
 <a name="Application+group"></a>
 
 ### application.group([prefix]) ⇒ [<code>RouterGroup</code>](#new_RouterGroup_new)
