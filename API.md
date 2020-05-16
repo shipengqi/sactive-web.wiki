@@ -1,3 +1,14 @@
+## Classes
+
+<dl>
+<dt><a href="#Application">Application</a></dt>
+<dd><p>Expose <code>Application</code> class.
+Inherits from <a href="https://koajs.com/"><code>Koa</code></a>.</p>
+</dd>
+<dt><a href="#RouterGroup">RouterGroup</a></dt>
+<dd></dd>
+</dl>
+
 <a name="Application"></a>
 
 ## Application
@@ -8,12 +19,13 @@ Inherits from [`Koa`](https://koajs.com/).
 
 * [Application](#Application)
     * [new Application([options])](#new_Application_new)
+    * [.get|put|post|patch|delete|del|all](#Application+get|put|post|patch|delete|del|all) ⇒ [<code>RouterGroup</code>](#RouterGroup)
     * [.Use(fn)](#Application+Use)
     * [.use(fn)](#Application+use)
     * [.Listen()](#Application+Listen)
     * [.listen(...args)](#Application+listen)
     * [.listenTLS(options, ...args)](#Application+listenTLS)
-    * [.group(prefix)](#Application+group) ⇒ [<code>RouterGroup</code>](#new_RouterGroup_new)
+    * [.group(prefix)](#Application+group) ⇒ [<code>RouterGroup</code>](#RouterGroup)
     * [.parse(any)](#Application+parse) ⇒ <code>[ &#x27;Array&#x27; ].&lt;String&gt;</code>
     * [.bindClass(name, instance)](#Application+bindClass)
     * [.bindFunction(name, instance)](#Application+bindFunction)
@@ -42,6 +54,20 @@ Inherits from [`Koa`](https://koajs.com/).
 | [options.proxyIpHeader] | <code>Boolean</code> |  | proxy ip header, default to X-Forwarded-For |
 | [options.maxIpsCount] | <code>Boolean</code> |  | max ips read from proxy ip header, default to 0 (means infinity) |
 | [options.prefix] | <code>String</code> |  | prefix router paths |
+
+<a name="Application+get|put|post|patch|delete|del|all"></a>
+
+### application.get\|put\|post\|patch\|delete\|del\|all ⇒ [<code>RouterGroup</code>](#RouterGroup)
+Create router verbs methods, where *verb* is one of the HTTP verbs such
+as `app.get()` or `app.post()`.
+
+**Kind**: instance property of [<code>Application</code>](#Application)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| path | <code>String</code> |  |
+| [middleware] | <code>function</code> | route middleware(s) |
+| callback | <code>function</code> | route callback |
 
 <a name="Application+Use"></a>
 
@@ -104,7 +130,7 @@ Shorthand for:
 
 <a name="Application+group"></a>
 
-### application.group(prefix) ⇒ [<code>RouterGroup</code>](#new_RouterGroup_new)
+### application.group(prefix) ⇒ [<code>RouterGroup</code>](#RouterGroup)
 Group router.
 
 **Kind**: instance method of [<code>Application</code>](#Application)  
@@ -238,3 +264,52 @@ Reset instance pool.
 
 **Kind**: instance method of [<code>Application</code>](#Application)  
 **Access**: public  
+<a name="RouterGroup"></a>
+
+## RouterGroup
+**Kind**: global class  
+**Access**: public  
+
+* [RouterGroup](#RouterGroup)
+    * [new RouterGroup([options], app)](#new_RouterGroup_new)
+    * [.get|put|post|patch|delete|del|all](#RouterGroup+get|put|post|patch|delete|del|all) ⇒ [<code>RouterGroup</code>](#RouterGroup)
+    * [.use(fn)](#RouterGroup+use) ⇒ [<code>RouterGroup</code>](#RouterGroup)
+
+<a name="new_RouterGroup_new"></a>
+
+### new RouterGroup([options], app)
+Initialize a new `RouterGroup`.
+Inherits from [`koa-router`](https://github.com/ZijianHe/koa-router).
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| [options] | <code>Object</code> | Application options. |
+| [options.prefix] | <code>String</code> | prefix router paths. |
+| app | [<code>Application</code>](#Application) |  |
+
+<a name="RouterGroup+get|put|post|patch|delete|del|all"></a>
+
+### routerGroup.get\|put\|post\|patch\|delete\|del\|all ⇒ [<code>RouterGroup</code>](#RouterGroup)
+Overwrite all router verbs methods of [`Router`](https://github.com/ZijianHe/koa-router).
+
+**Kind**: instance property of [<code>RouterGroup</code>](#RouterGroup)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| path | <code>String</code> |  |
+| [middleware] | <code>function</code> | route middleware(s) |
+| callback | <code>function</code> | route callback |
+
+<a name="RouterGroup+use"></a>
+
+### routerGroup.use(fn) ⇒ [<code>RouterGroup</code>](#RouterGroup)
+Overwrite use.
+
+**Kind**: instance method of [<code>RouterGroup</code>](#RouterGroup)  
+**Access**: public  
+
+| Param | Type |
+| --- | --- |
+| fn | <code>function</code> | 
+
